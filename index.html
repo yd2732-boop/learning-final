@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learning & The Meaning of Life: Yuxuan Ding</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F8F4EE;--warm-white:#FDFAF6;--ink:#1C1A17;--ink-light:#4A4540;--gold:#C9A84C;--gold-light:#E8D5A3;--terracotta:#B85C3C;--sage:#6B7F6A;--dust:#D4C9B8;--shadow:rgba(28,26,23,0.08);}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.2rem 3rem;display:flex;justify-content:space-between;align-items:center;background:rgba(28,26,23,0);transition:background 0.4s,backdrop-filter 0.4s;}
+nav.scrolled{background:rgba(28,26,23,0.92);backdrop-filter:blur(10px);}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1rem;font-style:italic;color:var(--gold-light);text-decoration:none;}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(248,244,238,0.5);text-decoration:none;transition:color 0.2s;}
+.nav-links a:hover{color:var(--gold);}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;background:var(--ink);overflow:hidden;padding:2rem;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 40%,#2E2820,#1C1A17 60%,#0F0E0B);}
+.hero-lines{position:absolute;inset:0;opacity:0.06;background-image:repeating-linear-gradient(0deg,transparent,transparent 39px,#C9A84C 39px,#C9A84C 40px);}
+.hero-content{position:relative;z-index:2;text-align:center;max-width:800px;}
+.hero-label{font-size:0.7rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:2rem;opacity:0;animation:fadeUp 1s ease 0.3s forwards;}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,8vw,6.5rem);font-weight:300;color:var(--warm-white);line-height:1.05;margin-bottom:1.5rem;opacity:0;animation:fadeUp 1s ease 0.6s forwards;}
+.hero-title em{font-style:italic;color:var(--gold-light);}
+.hero-subtitle{font-size:0.95rem;font-weight:300;color:rgba(248,244,238,0.5);letter-spacing:0.05em;margin-bottom:4rem;opacity:0;animation:fadeUp 1s ease 0.9s forwards;}
+.hero-nav{display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:center;opacity:0;animation:fadeUp 1s ease 1.2s forwards;}
+.hero-nav a{font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--dust);text-decoration:none;padding:0.6rem 1.2rem;border:1px solid rgba(201,168,76,0.3);transition:all 0.3s;}
+.hero-nav a:hover{border-color:var(--gold);color:var(--gold);}
+.scroll-hint{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0.5rem;opacity:0;animation:fadeIn 1s ease 2s forwards;}
+.scroll-hint span{font-size:0.6rem;letter-spacing:0.3em;text-transform:uppercase;color:rgba(201,168,76,0.5);}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scrollPulse 2s ease-in-out infinite;}
+.sw{padding:7rem 2rem;}.si{max-width:1100px;margin:0 auto;}
+.sl{font-size:0.65rem;letter-spacing:0.4em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;display:flex;align-items:center;gap:1rem;}
+.sl::after{content:'';height:1px;width:60px;background:var(--gold);opacity:0.4;}
+.st{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:400;line-height:1.1;color:var(--ink);margin-bottom:3rem;}
+.st em{font-style:italic;color:var(--terracotta);}
+#manifesto{background:var(--warm-white);}
+.mb{display:grid;grid-template-columns:1fr 2fr;gap:5rem;align-items:start;}
+.ms{position:sticky;top:5rem;}
+.mq{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-style:italic;line-height:1.4;color:var(--terracotta);padding-left:1.5rem;border-left:2px solid var(--terracotta);margin-top:2rem;}
+.mt{font-size:1rem;line-height:1.9;color:var(--ink-light);}
+.mt p{margin-bottom:1.5rem;}
+.mt p:first-child::first-letter{font-family:'Cormorant Garamond',serif;font-size:4rem;float:left;line-height:0.85;margin-right:0.1em;color:var(--terracotta);font-weight:500;}
+.iq{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-style:italic;color:var(--ink);background:var(--cream);padding:1.2rem 1.5rem;border-left:3px solid var(--gold);margin:2rem 0;display:block;}
+#letters{background:var(--cream);}
+.lg{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:3rem;}
+.ew{cursor:pointer;}
+.env{position:relative;background:var(--warm-white);border:1px solid var(--dust);box-shadow:0 4px 30px var(--shadow);transition:transform 0.4s,box-shadow 0.4s;}
+.env:hover{transform:translateY(-6px);box-shadow:0 12px 40px rgba(28,26,23,0.15);}
+.ef{height:80px;clip-path:polygon(0 0,100% 0,50% 100%);}
+.eb{padding:2.5rem;}
+.es{position:absolute;top:1rem;right:1rem;width:50px;height:60px;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:0.6rem;text-align:center;color:var(--gold);letter-spacing:0.05em;}
+.eto{font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--ink-light);margin-bottom:0.3rem;font-style:italic;}
+.er{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:500;color:var(--ink);margin-bottom:1.5rem;}
+.ep{font-size:0.85rem;line-height:1.7;color:var(--ink-light);border-top:1px solid var(--dust);padding-top:1.2rem;}
+.rb{display:inline-flex;align-items:center;gap:0.5rem;margin-top:1.5rem;font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--terracotta);cursor:pointer;background:none;border:none;padding:0;font-family:'DM Sans',sans-serif;transition:gap 0.3s;}
+.rb:hover{gap:0.8rem;}
+.mo{position:fixed;inset:0;background:rgba(28,26,23,0.85);z-index:1000;display:flex;align-items:center;justify-content:center;padding:2rem;opacity:0;pointer-events:none;transition:opacity 0.4s;backdrop-filter:blur(4px);}
+.mo.active{opacity:1;pointer-events:all;}
+.ml{background:var(--warm-white);max-width:680px;width:100%;max-height:85vh;overflow-y:auto;padding:4rem;position:relative;transform:translateY(30px);transition:transform 0.4s;box-shadow:0 30px 80px rgba(0,0,0,0.4);}
+.mo.active .ml{transform:translateY(0);}
+.ml::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(to right,var(--terracotta),var(--gold));}
+.mc{position:absolute;top:1.5rem;right:1.5rem;background:none;border:none;cursor:pointer;font-size:1.2rem;color:var(--ink-light);transition:color 0.2s;}
+.mc:hover{color:var(--terracotta);}
+.mg{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-style:italic;color:var(--terracotta);margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:1px solid var(--dust);}
+.mbody{font-size:0.95rem;line-height:1.95;color:var(--ink-light);}
+.mbody p{margin-bottom:1.3rem;}
+.msign{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-style:italic;color:var(--ink);margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--dust);}
+#guide{background:var(--ink);color:var(--cream);}
+#guide .st{color:var(--warm-white);}
+#guide .sl::after{background:var(--gold);}
+.gi{font-size:1rem;line-height:1.85;color:rgba(248,244,238,0.65);max-width:650px;margin-bottom:4rem;}
+.gp{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-bottom:4rem;padding:3rem;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);}
+.pb h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gold-light);margin-bottom:1.2rem;font-style:italic;}
+.pb p{font-size:0.875rem;line-height:1.85;color:rgba(248,244,238,0.6);margin-bottom:1rem;}
+.gpr{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-bottom:4rem;}
+.pc{background:rgba(255,255,255,0.04);border:1px solid rgba(201,168,76,0.2);padding:2.5rem;transition:background 0.3s,border-color 0.3s;}
+.pc:hover{background:rgba(255,255,255,0.07);border-color:rgba(201,168,76,0.5);}
+.pn{font-family:'Cormorant Garamond',serif;font-size:4rem;font-weight:300;color:rgba(201,168,76,0.2);line-height:1;margin-bottom:1rem;}
+.pt{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--gold-light);margin-bottom:1rem;}
+.ptx{font-size:0.85rem;line-height:1.8;color:rgba(248,244,238,0.6);}
+.gc{padding:2.5rem;border:1px solid rgba(201,168,76,0.2);background:rgba(255,255,255,0.03);max-width:700px;}
+.gcq{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-style:italic;color:var(--gold-light);line-height:1.5;margin-bottom:1rem;}
+.gct{font-size:0.85rem;line-height:1.8;color:rgba(248,244,238,0.5);}
+
+/* REDESIGN */
+#redesign{background:var(--ink);}
+.ri{font-size:0.95rem;line-height:1.8;color:rgba(248,244,238,0.65);max-width:650px;margin-bottom:5rem;}
+.cm-title{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:400;color:var(--gold-light);margin-bottom:2.5rem;font-style:italic;}
+.cr{display:flex;flex-direction:column;gap:0;margin-bottom:5rem;}
+.crow{display:grid;grid-template-columns:56px 1fr 56px 1fr;align-items:stretch;border-bottom:1px solid rgba(255,255,255,0.06);transition:background 0.25s;}
+.crow:first-child{border-top:1px solid rgba(255,255,255,0.06);}
+.crow:hover{background:rgba(255,255,255,0.025);}
+.ci{display:flex;align-items:center;justify-content:center;font-size:1.3rem;padding:1.4rem 0.6rem;color:rgba(201,168,76,0.55);}
+.ci.m{color:rgba(201,168,76,1);}
+.cc{padding:1.4rem 1.2rem;}
+.clab{font-size:0.58rem;letter-spacing:0.25em;text-transform:uppercase;color:rgba(248,244,238,0.22);margin-bottom:0.25rem;}
+.ctit{font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:rgba(248,244,238,0.68);margin-bottom:0.25rem;}
+.cc.m .ctit{color:var(--gold-light);}
+.cdesc{font-size:0.73rem;line-height:1.6;color:rgba(248,244,238,0.38);}
+.cc.m .cdesc{color:rgba(248,244,238,0.55);}
+.cimgs{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:5rem;}
+.cib{position:relative;overflow:hidden;}
+.cib img{width:100%;height:260px;object-fit:cover;filter:brightness(0.5) sepia(0.25);transition:filter 0.4s;}
+.cib:hover img{filter:brightness(0.6) sepia(0.1);}
+.cap{position:absolute;bottom:0;left:0;right:0;padding:1.2rem;background:linear-gradient(to top,rgba(28,26,23,0.92),transparent);}
+.caplab{font-size:0.58rem;letter-spacing:0.25em;text-transform:uppercase;color:rgba(201,168,76,0.7);margin-bottom:0.2rem;}
+.captit{font-family:'Cormorant Garamond',serif;font-size:0.95rem;font-style:italic;color:rgba(248,244,238,0.85);}
+.ds{margin-bottom:5rem;}
+.dt{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:400;color:var(--gold-light);margin-bottom:1.5rem;font-style:italic;}
+.di{font-size:0.875rem;line-height:1.8;color:rgba(248,244,238,0.5);margin-bottom:2.5rem;max-width:600px;}
+.dc{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;}
+.dcard{background:rgba(255,255,255,0.03);border:1px solid rgba(201,168,76,0.14);padding:1.8rem;transition:border-color 0.3s,background 0.3s;}
+.dcard:hover{border-color:rgba(201,168,76,0.38);background:rgba(255,255,255,0.05);}
+.dn{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:rgba(201,168,76,0.2);line-height:1;margin-bottom:0.8rem;}
+.dq{font-size:0.875rem;line-height:1.75;color:rgba(248,244,238,0.68);font-style:italic;}
+.stt{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:400;color:var(--gold-light);margin-bottom:2rem;font-style:italic;}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.5rem;margin-bottom:5rem;}
+.scard{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);padding:2rem;position:relative;transition:transform 0.3s,background 0.3s,border-color 0.3s;}
+.scard:hover{transform:translateY(-4px);background:rgba(255,255,255,0.07);border-color:rgba(201,168,76,0.25);}
+.sn{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:300;color:rgba(201,168,76,0.2);line-height:1;margin-bottom:1rem;}
+.stitle{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:500;color:var(--gold-light);margin-bottom:0.8rem;}
+.sdesc{font-size:0.8rem;line-height:1.75;color:rgba(248,244,238,0.55);}
+.stag{display:inline-block;margin-top:1rem;font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(107,127,106,0.9);border:1px solid rgba(107,127,106,0.4);padding:0.2rem 0.5rem;}
+.rq{padding:3rem;border:1px solid rgba(201,168,76,0.2);background:rgba(255,255,255,0.02);max-width:750px;margin-bottom:3rem;}
+.rq p:first-child{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-style:italic;color:var(--gold-light);line-height:1.5;margin-bottom:1rem;}
+.rq p:last-child{font-size:0.85rem;line-height:1.8;color:rgba(248,244,238,0.5);}
+footer{background:var(--ink);color:rgba(248,244,238,0.3);text-align:center;padding:3rem 2rem;font-size:0.75rem;letter-spacing:0.1em;border-top:1px solid rgba(201,168,76,0.1);}
+footer strong{color:var(--gold);display:block;font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:400;margin-bottom:0.5rem;font-style:italic;}
+.orn{text-align:center;font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:rgba(201,168,76,0.3);letter-spacing:0.5em;padding:2rem 0;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{to{opacity:1;}}
+@keyframes scrollPulse{0%,100%{opacity:0.4;}50%{opacity:1;}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+@media(max-width:768px){
+  .mb{grid-template-columns:1fr;}.ms{position:static;}
+  .lg{grid-template-columns:1fr;}.gpr{grid-template-columns:1fr;}
+  .gp{grid-template-columns:1fr;}.cimgs{grid-template-columns:1fr;}
+  .dc{grid-template-columns:1fr;}.crow{grid-template-columns:40px 1fr 40px 1fr;}
+  nav{padding:1rem 1.5rem;}.nav-links{gap:1rem;}.ml{padding:2rem 1.5rem;}
+}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="#" class="nav-logo">Yuxuan Ding</a>
+  <ul class="nav-links">
+    <li><a href="#manifesto">Manifesto</a></li>
+    <li><a href="#letters">Letters</a></li>
+    <li><a href="#guide">Guide</a></li>
+    <li><a href="#redesign">Redesign</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-content">
+    <p class="hero-label">Learning &amp; The Meaning of Life: Final Project</p>
+    <h1 class="hero-title">What Makes<br><em>Learning</em><br>Meaningful?</h1>
+    <p class="hero-subtitle">Yuxuan Ding &nbsp;·&nbsp; NYU &nbsp;·&nbsp; Spring 2026</p>
+    <div class="hero-nav">
+      <a href="#manifesto">I. Manifesto</a>
+      <a href="#letters">II. Reflection</a>
+      <a href="#guide">III. Application</a>
+      <a href="#redesign">IV. Redesign</a>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>Scroll</span><div class="scroll-line"></div></div>
+</div>
+
+<!-- MANIFESTO -->
+<div id="manifesto" class="sw">
+  <div class="si">
+    <div class="sl reveal">Part I</div>
+    <h2 class="st reveal">A <em>Manifesto</em> on<br>Meaningful Learning</h2>
+    <div class="mb">
+      <div class="ms reveal">
+        <p style="font-size:0.8rem;line-height:1.7;color:var(--ink-light);margin-bottom:1.5rem;">A declaration on the gap between effort and meaning, and what it truly takes for learning to arrive.</p>
+        <blockquote class="mq">"The plant puts out its first branches. And meaning, quietly, comes in."</blockquote>
+        <div style="margin-top:2rem;">
+          <div class="sl" style="margin-bottom:0.5rem;">Sources</div>
+          <p style="font-size:0.75rem;line-height:1.8;color:var(--ink-light);">Haidt, <em>The Happiness Hypothesis</em><br>Ch. 1 · 5 · 7 · 10<br><br>Pixar's <em>Soul</em>, 2020</p>
+        </div>
+      </div>
+      <div class="mt reveal">
+        <p>One day, I was in an examination. When the professor said, "Time is up, you may put down your pens,"my attention was captured by an unfinished sentence. I knew that I might end up with a bad score. My friend and I came out of the examination hall. What I was thinking is repeating like a broken cassette: the letter C on Brightspace. Before I could process the failure, my tears had already come down. My friend gently approached and put her hand on my shoulder. "What matters isn't the grade,"she mentioned. "It's what you learned." To my surprise, I said something without second thought: "You're wrong." After say that, I froze. I was talking like this without thinking, I was talking like this is a fact: like I had built the whole knowledge connection on the basis of its accomplishments, ranking and grades, only; like knowledge means only 'This is what I got' and nothing else. I was standing in front of examination hall, my friend's words awakened the question I did not ask myself for long time: I learned, but has any of it meant anything?</p>
+        <p>This applies not just to that one test. It follows me through every experience of learning. How many tests have I taken, how many projects have I completed, how many essays have I written? And when I ask myself, "What is it that I retain from it all," I cannot answer. I would not call myself a "bad" student or someone who is lazy. However, I have found effort does not equal meaning. Through this manifesto, I will try to identify the gap between effort and meaning.</p>
+        <blockquote class="iq">"You can't fix a plant; you can only give it the right conditions: water, sun, and soil, and then wait. It will do the rest" (Haidt 219).</blockquote>
+        <p>Since I was in primary school, I was taught that diligence brings a reward. There was a girl in my class, and she was getting two hours of sleep nightly. The rest of the day, she would drill past papers. Of course she was a high achiever, and she pleasantly impressed all the teachers. According to this diligence brings a reward theory, her success makes sense: input hard work, output results. However, Haidt's perspective, gives us something completely different. People are not machines, but plant. Meaningful learning works the same way. You cannot force yourself to truly understand something, just like a plant must not be forced to grow. You can only take care of the conditions: for plants, providing a inhabitable condition, for learning, bringing genuine curiosity, and then wait. When things finally happen, it is not a reward of effort, but the condition is right. The idea is unsettling, because it goes straight into the heart of what we thought is truth. A student who is putting hard work into their studies, with their time and effort, and the reason for that is only out of fear of falling behind. There will be no result because the plant inside them will not grow. Only then did I understand why I cried outside that exam hall. It was not about the grade. It was the emptiness and a feeling of distance: you had been working with the course material for an entire year, but you never really reached.</p>
+        <p>This feeling of distance is very abstract, but maybe can be explained in other ways. Putting it next to the movie Soul, this feeling becomes clearer. When Joe sits down at the piano, he enters a state called "the Zone." Time stops. The world around him blurs. Not because someone is forcing him, but he shrinks into an unreachable state and only interacts with the music: the music is calling out of him. On the contrary, the film also shows as a second kind of Zone. Once 22 becomes a lost soul, she is stuck into an experience of obsession: cut off from the world, compulsively repeating and no longer connected to anything else. The gap between these two Zones can be seen as the gap that separates meaningful learning from superficial understanding. Real engagement draws you closer to the subject matter, within yourself, and towards your deeper curiosity about something that you really want learn. The second Zone causes anxiety to completely take over. It traps you to the fear of falling behind and pushing you to do robotic work be mistaken for effort. The required tasks are completed, but nothing arrives.</p>
+        <p>What makes this happen? Why can we just read a book for some hours and still go away empty-handed? I think it comes down to a division within ourselves. Picture this: you are in the library. You only have your laptop and a notebook on the desk. Your phone is switched off in your bag. Strangers who pass by will just see someone who is studying. But you are, in fact, considering what kind of food you will eat for dinner. That gossip a friend of yours told you yesterday is playing on repeat in your mind. You are anywhere as far away from here.</p>
+        <blockquote class="iq">"The rider is an advisor or servant; not a king, president, or charioteer with a firm grip on the reins" (Haidt 17).</blockquote>
+        <p>Haidt's elephant-and-rider metaphor applies here. The rider is the rational mind: the seat of planning. The rider says, it is time to finish this assignment, the due date is coming. The elephant is our emotions, our instinct and our desires: the place where there is a quiet yearning for something else, perhaps. The rider, as Haidt points out, is not a ruler. The rider can suggest. The rider can plan. However, if the elephant does not want to do, the rider only can pretend being control. Is not this the explanation for everything? The hollowness of empty learning is not a failure of effort. It is the absence of the elephant. The rider can take notes, can submit assignments, can go through exams. Nevertheless, with no elephant, these things are just performance.</p>
+        <p>I took it a step further. I asked myself: When has my elephant showed up? The answer came from last summer's internship. I did so much last summer: painting walls in the heat of the summer sun, lifting heavy things, and shooting videos in an extremely warm kitchen. Objectively, it is way more tough than sitting in the library. Yet the joy I felt at the end of work is nothing when you compare it to the hollow relief of submitting an assignment. It was something deeper and more real.</p>
+        <blockquote class="iq">"Love and work are, for people, obvious analogs to water and sunshine for plants" (Haidt 219).</blockquote>
+        <p>Haidt explains it in the 10th chapter of Happiness Hypothesis. The work here is not drudgery, but an act of participating in something with passion with genuine purpose: the way Joe feels about music, truly inhabiting. I painted those walls, and they were all done. That was the summer when my elephant showed up, summoned by something it actually matters. This logic can be applied to learning too. The question is if the thing we are doing connects to something the elephant actually cares about. There are also instances of real engagement in learning: where an idea suddenly made me stop mid-sentence, or where a question kept me thinking long after a class ended. In these moments, the conditions were right. The elephant showed up. The plant grew. What made those moment different was the presence of genuine purpose and connection.</p>
+        <blockquote class="iq">"Adversity is a filter," he writes, "it does not just separate fair-weather friends from the true; it strengthens relationships and it opens people's hearts to one another" (Haidt 139).</blockquote>
+        <p>There is another reason why I know the connection in that internship was real: adversity. Haidt describes adversity as a filter: it sifts away hollowness and uncertainty, and whatever remains at the end reveals what we truly engage in. On hardest days of the internship, the sun was searing and tasks felt entirely unbearable. Even in those moments, I still want to be there. The hardship did not scare me, but pulled me deeper. At this time, I realized: I did care about this.</p>
+        <p>Meaningful learning is the same. When a concept has just stopped you, and a question is keeping you up all night so that you are tossing and turning thinking about it: that is adversity. It is filtering out the hesitation, procrastination and proving something: that you really care. In that moment, you meet the elephant. The plant puts out the first branches. And meaning quietly comes in.</p>
+        <p>Standing outside that exam hall, my friend told me: "What matters isn't the grade, it's what you learned.". And just like that, I replied to her that she was wrong. I think I owe her an apology.</p>
+        <p>Meaningful learning arrives, when the conditions are right; when the elephant appears; when struggle filters everything that was never real to begin with. And if nothing arrives? That is not a failure. It is a message. This means that a bond has not been established yet. It means meaning has not come yet. I know what it feels like when I have a strong passion for a particular theme. I am learning to believe that instinct, and keep creating the condition for it.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LETTERS -->
+<div id="letters" class="sw">
+  <div class="si">
+    <div class="sl reveal">Part II: Reflection</div>
+    <h2 class="st reveal">Letters to <em>Myself</em></h2>
+    <p class="reveal" style="font-size:0.95rem;line-height:1.8;color:var(--ink-light);max-width:500px;">A reflection on transformation, written to the person I was, and the person I am still becoming.</p>
+    <div class="lg">
+      <div class="ew reveal" onclick="openModal('past')">
+        <div class="env">
+          <div class="ef" style="background:linear-gradient(135deg,#E8E0D4,#D4C9B8);"></div>
+          <div class="es">Spring<br>2026<br>✉</div>
+          <div class="eb">
+            <p class="eto">A letter to</p>
+            <p class="er">My Past Self</p>
+            <p class="ep">Do you remember the first day of this course? You found it on Albert while browsing through courses and it had a hint of philosophy, and that was enough to entice you to enter...</p>
+            <button class="rb">Open letter →</button>
+          </div>
+        </div>
+      </div>
+      <div class="ew reveal" onclick="openModal('future')">
+        <div class="env">
+          <div class="ef" style="background:linear-gradient(135deg,#C4B89A,#B0A080);"></div>
+          <div class="es" style="border-color:var(--terracotta);color:var(--terracotta);">To Be<br>Opened<br>Later</div>
+          <div class="eb">
+            <p class="eto">A letter to</p>
+            <p class="er">My Future Self</p>
+            <p class="ep">What I want to ask you is this, before anything else: are you still outside the cave? I do know you. When things get hectic, when deadline becomes closer, when everything becomes overwhelming...</p>
+            <button class="rb" style="color:var(--terracotta);">Open letter →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GUIDE -->
+<div id="guide" class="sw" style="background:var(--ink);color:var(--cream);">
+  <div class="si">
+    <div class="sl reveal" style="color:var(--gold);">Part III: Application</div>
+    <h2 class="st reveal" style="color:var(--warm-white);">A Guide for <em style="color:var(--gold-light);">MCC Students</em></h2>
+    <p class="gi reveal">What Nobody Tells You When You Enter This Field. You chose MCC because you believe in the power of media, maybe you like to tell stories, maybe you want to change the world, or maybe you don't know yet why you are here. What no one tells you when you come onto campus is this: the industry you are entering has a remarkable capacity for taking. No matter what brought you here: a curiosity, a desire to make things.</p>
+    <div class="gp reveal">
+      <div class="pb">
+        <h3>Skills without purpose</h3>
+        <p>In MCC, you might gain video editing, graphic design and platform management skills. These are useful things to know. But at some point through the process, a way more important question goes unanswerable: What do you want to say? You will spend years learning the craft of creation before anyone stops to ask what you actually want to create or why. This will give you a certain skill set with a certain lack of purpose, like an excellent rider who knows all the maps but can't say where to go.</p>
+        <p>Here is the open secret of this industry: the most profitable content is frequently the content with the weakest profundity. Algorithms favor fast response, no matter it is outrage, entertainment, or shock, rather than slower but deeper thinking. When you start measure your success by views, likes, and followers, you have, unfortunately, worked for the shadows on the wall.</p>
+      </div>
+      <div class="pb">
+        <h3>Why this happens</h3>
+        <p>The attention economy relies on simplistic reasoning whereby your audience's attention is the product, the factory is the platform, and you are the worker. It is not the place to express your self, instead, it is meant to keep people's attention. If you are in this system without any doubts, the motivation of you creativity has truly failed from "what do I want to create" to "what makes the audience stop."</p>
+        <p>There is a deeper paradox. Media and platforms are constructed specifically to appeal to the elephant: push notifications, infinite scroll, and algorithmically curated feeds are there to ensure the audience and their responses are instinctive. Whereas the system acquires the attention of the elephant, it does not cause the creativity of the elephant to originate. Even before you start to create, you feel worn out from the content.</p>
+      </div>
+    </div>
+    <div class="gpr reveal">
+      <div class="pc">
+        <div class="pn">01</div>
+        <div class="pt">Before the skill, ask the why</div>
+        <p class="ptx">Every time you sit down to learn something new: video editing, photography or graphic design, ask yourself, What do I want to use this for? What story do I want to tell? Who is my audience? There is no right answer, but it brings the elephant into the room. Maybe try this: when you sit down to learn a new skill, write a single sentence at the top of your notebook, I want to use this to ______. It will make all the difference.</p>
+      </div>
+      <div class="pc">
+        <div class="pn">02</div>
+        <div class="pt">Let struggle filter what you care about</div>
+        <p class="ptx">According to Haidt, adversity serves as a filter: it filters out what is hollow. It also applies to the realm of creativity. It's a good sign if a project is difficult, if you have to repeatedly start from scratch, or if you can't express your point, but you still insist to finish that. It means you care. Take note of which projects keep you awake at night, not due to deadlines, but from the desire that you want to get them right.</p>
+      </div>
+      <div class="pc">
+        <div class="pn">03</div>
+        <div class="pt">Connect your work to something larger</div>
+        <p class="ptx">Followers count change, algorithm shift, and the platform disappears. However, if your creative content stands upon a question that you sincerely care about, concerning the way people, culture, and anything you want to see being changed in the world, that specific concern is permanent and will not go away with the next update. Write this somewhere you will notice it: "I created because I wanted to express myself, not because of the attention."</p>
+      </div>
+    </div>
+    <div class="gc reveal">
+      <p class="gcq">"Plato wrote that the prisoner who escapes the cave faces a choice: stay in the light, or go back and tell the others."</p>
+      <p class="gct">Meaningful creation in media is that return: using what you have genuinely seen and understood to disturb the people who are still watching shadows. You came into this field because you had something to say. The skills will follow. The metrics will follow. Start with the truth.</p>
+    </div>
+  </div>
+</div>
+
+<!-- REDESIGN -->
+<div id="redesign" class="sw" style="background:var(--ink);">
+  <div class="si">
+    <div class="sl reveal" style="color:var(--gold);">Required Component</div>
+    <h2 class="st reveal" style="color:var(--warm-white);">Building on <em style="color:var(--gold-light);">Class 4</em></h2>
+    <p class="ri reveal">Class 4 introduced Plato's Allegory of the Cave as a cognitive model: the cave as ignorance, the shadows as partial representations, and the chains as habit. My redesign takes that framework as a starting point, but also extends it into the world of comtemporary students' daily lives: social media, attention, and the algorithm.</p>
+
+    <!-- CAVE MAPPING -->
+    <p class="cm-title reveal">From Ancient Cave to Digital Feed</p>
+    <div class="cr reveal">
+      <div class="crow">
+        <div class="ci">🔒</div>
+        <div class="cc">
+          <div class="clab">Plato's original</div>
+          <div class="ctit">The Prisoners</div>
+          <div class="cdesc">Forced to face the wall, and unable to question what they see.</div>
+        </div>
+        <div class="ci m">🔒</div>
+        <div class="cc m">
+          <div class="clab">2025 version</div>
+          <div class="ctit">Users / Viewers / Us</div>
+          <div class="cdesc">Infinite scrolling without choosing and passively receiving information.</div>
+        </div>
+      </div>
+      <div class="crow">
+        <div class="ci">👁️</div>
+        <div class="cc">
+          <div class="clab">Plato's original</div>
+          <div class="ctit">The Shadows</div>
+          <div class="cdesc">Flickering projections on the wall, mistaken for reality because they are all that can be seen from inside the cave.</div>
+        </div>
+        <div class="ci m">👁️</div>
+        <div class="cc m">
+          <div class="clab">2025 version</div>
+          <div class="ctit">Algorithmically Curated Content</div>
+          <div class="cdesc">something trendy: like recommended videos. Also like engagement metrics: the version of reality the platform wants us to believe.</div>
+        </div>
+      </div>
+      <div class="crow">
+        <div class="ci">🔥</div>
+        <div class="cc">
+          <div class="clab">Plato's original</div>
+          <div class="ctit">The Fire</div>
+          <div class="cdesc">The source of light that makes the shadows possible, powerful but hidden from the prisoners.</div>
+        </div>
+        <div class="ci m">🔥</div>
+        <div class="cc m">
+          <div class="clab">2025 version</div>
+          <div class="ctit">The Attention Economy</div>
+          <div class="cdesc">The system that profits from keeping eyes on screen.</div>
+        </div>
+      </div>
+      <div class="crow">
+        <div class="ci">⛓️</div>
+        <div class="cc">
+          <div class="clab">Plato's original</div>
+          <div class="ctit">The Chains</div>
+          <div class="cdesc">Physical restraints from childhood, the force of habit that keeps prisoners in place.</div>
+        </div>
+        <div class="ci m">⛓️</div>
+        <div class="cc m">
+          <div class="clab">2025 version</div>
+          <div class="ctit">Infinite Scroll &amp; Push Notifications</div>
+          <div class="cdesc">User experience design patterns designed to never let attention settle, making it difficult to pause.</div>
+        </div>
+      </div>
+      <div class="crow">
+        <div class="ci">☀️</div>
+        <div class="cc">
+          <div class="clab">Plato's original</div>
+          <div class="ctit">The Sun</div>
+          <div class="cdesc">The source of all truth, but painful to look at directly.</div>
+        </div>
+        <div class="ci m">☀️</div>
+        <div class="cc m">
+          <div class="clab">2025 version</div>
+          <div class="ctit">Genuine Thought &amp; Human Connection</div>
+          <div class="cdesc">The kind of thinking that requires discomfort, such as slow reading, genuine curiorsity and creative work made for personal achievements, not for the algorithm. </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- IMAGES -->
+    <div class="cimgs reveal">
+      <div class="cib">
+        <svg viewBox="0 0 800 260" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:260px;display:block;">
+          <defs>
+            <radialGradient id="roomgrad" cx="50%" cy="60%" r="45%">
+              <stop offset="0%" stop-color="#1a2a3a" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#050403" stop-opacity="1"/>
+            </radialGradient>
+            <radialGradient id="screenglow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#4a90d9" stop-opacity="0.9"/>
+              <stop offset="60%" stop-color="#2a5fa0" stop-opacity="0.5"/>
+              <stop offset="100%" stop-color="#1a3a6a" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="800" height="260" fill="#050403"/>
+          <rect width="800" height="260" fill="url(#roomgrad)"/>
+          <rect x="150" y="160" width="500" height="20" rx="4" fill="#1a1510"/>
+          <ellipse cx="400" cy="148" rx="180" ry="16" fill="#13110e"/>
+          <ellipse cx="310" cy="150" rx="60" ry="12" fill="#1e1a15"/>
+          <ellipse cx="310" cy="138" rx="22" ry="20" fill="#0d0b08"/>
+          <ellipse cx="400" cy="152" rx="100" ry="10" fill="#0d0b08"/>
+          <ellipse cx="440" cy="130" rx="90" ry="60" fill="url(#screenglow)" opacity="0.7"/>
+          <rect x="410" y="108" width="60" height="100" rx="6" fill="#1a2a3a"/>
+          <rect x="415" y="114" width="50" height="85" rx="3" fill="#2a5fa0" opacity="0.8"/>
+          <rect x="420" y="120" width="35" height="4" rx="2" fill="rgba(255,255,255,0.4)"/>
+          <rect x="420" y="128" width="28" height="3" rx="2" fill="rgba(255,255,255,0.25)"/>
+          <rect x="420" y="135" width="32" height="3" rx="2" fill="rgba(255,255,255,0.25)"/>
+          <rect x="420" y="142" width="20" height="3" rx="2" fill="rgba(255,255,255,0.15)"/>
+          <line x1="360" y1="148" x2="415" y2="128" stroke="#0d0b08" stroke-width="12" stroke-linecap="round"/>
+          <ellipse cx="320" cy="135" rx="30" ry="22" fill="#2a5fa0" opacity="0.12"/>
+          <rect x="60" y="80" width="80" height="100" rx="2" fill="#0f0d0a" stroke="#1a1510" stroke-width="1"/>
+          <rect x="660" y="60" width="80" height="120" rx="2" fill="#0f0d0a" stroke="#1a1510" stroke-width="1"/>
+        </svg>
+        <div class="cap">
+          <div class="caplab">The Modern Cave</div>
+          <div class="captit">The screen as the wall, familiar light in a familiar dark</div>
+        </div>
+      </div>
+      <div class="cib">
+        <svg viewBox="0 0 800 260" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:260px;display:block;">
+          <defs>
+            <linearGradient id="skygrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#c9a84c" stop-opacity="0.3"/>
+              <stop offset="100%" stop-color="#f8f4ee" stop-opacity="0.05"/>
+            </linearGradient>
+            <radialGradient id="sunlight" cx="15%" cy="0%" r="65%">
+              <stop offset="0%" stop-color="#e8d5a3" stop-opacity="0.4"/>
+              <stop offset="100%" stop-color="#c9a84c" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="800" height="260" fill="#0f0d0a"/>
+          <rect x="40" y="30" width="160" height="200" rx="4" fill="url(#skygrad)"/>
+          <rect x="40" y="30" width="160" height="200" rx="4" fill="url(#sunlight)"/>
+          <rect x="40" y="30" width="160" height="200" rx="4" fill="none" stroke="#2a2218" stroke-width="8"/>
+          <line x1="120" y1="30" x2="120" y2="230" stroke="#2a2218" stroke-width="4"/>
+          <line x1="40" y1="130" x2="200" y2="130" stroke="#2a2218" stroke-width="4"/>
+          <polygon points="40,30 200,30 320,260 0,260" fill="#c9a84c" opacity="0.04"/>
+          <rect x="200" y="170" width="500" height="12" rx="2" fill="#1a1510"/>
+          <rect x="220" y="182" width="8" height="70" fill="#1a1510"/>
+          <rect x="660" y="182" width="8" height="70" fill="#1a1510"/>
+          <rect x="280" y="128" width="120" height="44" rx="2" fill="#f8f4ee" transform="rotate(-2,340,150)"/>
+          <rect x="280" y="128" width="8" height="44" rx="1" fill="#c9a84c" opacity="0.6" transform="rotate(-2,340,150)"/>
+          <line x1="295" y1="138" x2="390" y2="137" stroke="#d4c9b8" stroke-width="1" opacity="0.8"/>
+          <line x1="295" y1="145" x2="390" y2="144" stroke="#d4c9b8" stroke-width="1" opacity="0.8"/>
+          <line x1="295" y1="152" x2="390" y2="151" stroke="#d4c9b8" stroke-width="1" opacity="0.8"/>
+          <line x1="295" y1="159" x2="370" y2="158" stroke="#d4c9b8" stroke-width="1" opacity="0.6"/>
+          <line x1="415" y1="126" x2="395" y2="173" stroke="#4a4540" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="414" cy="125" rx="3" ry="4" fill="#1a1510"/>
+          <ellipse cx="360" cy="116" rx="18" ry="19" fill="#0d0b08"/>
+          <path d="M342 133 Q350 168 350 168 L380 168 Q375 143 375 133 Q368 123 360 123 Q352 123 342 133Z" fill="#0d0b08"/>
+          <path d="M365 153 Q385 148 400 146" stroke="#0d0b08" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <ellipse cx="358" cy="114" rx="22" ry="18" fill="#c9a84c" opacity="0.08"/>
+          <rect x="440" y="146" width="28" height="24" rx="3" fill="#1a1510" stroke="#2a2218" stroke-width="1"/>
+          <path d="M468 154 Q480 154 480 160 Q480 166 468 166" stroke="#2a2218" stroke-width="2" fill="none"/>
+          <path d="M449 144 Q451 138 449 132" stroke="#2a2218" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.5"/>
+          <path d="M455 144 Q457 136 455 130" stroke="#2a2218" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.5"/>
+        </svg>
+        <div class="cap">
+          <div class="caplab">Turning Toward the Light</div>
+          <div class="captit">The act of choosing to think slowly, on purpose</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DISCUSSION -->
+    <div class="ds reveal">
+      <p class="dt">Discussion Questions: Rooted in MCC</p>
+      <p class="di">Building on the original small-group synthesis, these questions extend Plato into the specific practice of media creation, asking students to analyze the cave and to locate themselves inside it.</p>
+      <div class="dc">
+        <div class="dcard">
+          <div class="dn">01</div>
+          <p class="dq">Think of a piece of content that made you stop scrolling and actually think. What was different about it? Was it pulling you toward the light, or further into the cave?</p>
+        </div>
+        <div class="dcard">
+          <div class="dn">02</div>
+          <p class="dq">Have you ever created content just to get engagement, without saying anything you actually believed? What did that feel like, and what does Plato's prisoner have to do with it?</p>
+        </div>
+        <div class="dcard">
+          <div class="dn">03</div>
+          <p class="dq">How does the algorithm decide what you see? Who built the fire, and who benefits from keeping the prisoners facing the wall?</p>
+        </div>
+        <div class="dcard">
+          <div class="dn">04</div>
+          <p class="dq">Plato says leaving the cave is painful. What is the modern equivalent of that pain, when you try to consume media more intentionally, or create something the algorithm won't reward?</p>
+        </div>
+        <div class="dcard">
+          <div class="dn">05</div>
+          <p class="dq">The freed prisoner returns to tell the others and is rejected. Has this happened to you, when you shared something you genuinely believed and people were not interested?</p>
+        </div>
+        <div class="dcard">
+          <div class="dn">06</div>
+          <p class="dq">Under the trending of social media, you are learning to make the shadows. How would you use some skills to help others turn around, toward the light instead of deeper into the cave?</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDES -->
+    <p class="stt reveal">The Redesigned Slides</p>
+    <div class="sg">
+      <div class="scard reveal">
+        <div class="sn">01</div>
+        <div class="stitle">Are You Learning, or Just Scrolling?</div>
+        <p class="sdesc">Opening question: How many hours did you spend on your phone yesterday? What do you actually remember from it? The aim is to illuminate the gap between time spent and meaning made.</p>
+        <span class="stag">Engagement</span>
+      </div>
+      <div class="scard reveal">
+        <div class="sn">02</div>
+        <div class="stitle">The Cave as a Cognitive Model</div>
+        <p class="sdesc">Building on the original framework: the cave as ignorance, the shadows as partial representations and the chains as habit. The cognitive model extends. </p>
+        <span class="stag">Foundation</span>
+      </div>
+      <div class="scard reveal">
+        <div class="sn">03</div>
+        <div class="stitle">The Cave Has Wi-Fi Now</div>
+        <p class="sdesc">A full mapping: Prisoners = Users. Shadows = Algorithmic feeds. Fire = Attention economy. Chains = Infinite scroll and push notifications. Sun = Genuine thought and human connection.</p>
+        <span class="stag">MCC Lens</span>
+      </div>
+      <div class="scard reveal">
+        <div class="sn">04</div>
+        <div class="stitle">Learning vs. Consuming</div>
+        <p class="sdesc">The two Zones from Soul as a live demonstration: the second Zone (the lost soul, the empty scroll) versus the first Zone (Joe at the piano, the elephant summoned). Which Zone is your studying in?</p>
+        <span class="stag">Core Distinction</span>
+      </div>
+      <div class="scard reveal">
+        <div class="sn">05</div>
+        <div class="stitle">You Are Both Prisoner and Fire-Keeper</div>
+        <p class="sdesc">If you like using social media, you are not only in the cave. You are learning to cast shadows. The same skills can deepen the cave, but the choice is always there.</p>
+        <span class="stag">Field Application</span>
+      </div>
+      <div class="scard reveal">
+        <div class="sn">06</div>
+        <div class="stitle">Small Group Discussion</div>
+        <p class="sdesc">Six questions rooted in real world experience, from "have you ever created content you didn't believe in" to "who built the fire and who benefits." Not abstract. Personal.</p>
+        <span class="stag">Discussion</span>
+      </div>
+      <div class="scard reveal">
+        <div class="sn">07</div>
+        <div class="stitle">Learning Is an Act of Re-orientation</div>
+        <p class="sdesc">Returning to the original lesson's conclusion: In a media environment designed to keep you facing the wall, choosing to think deeply is a meaningful act.</p>
+        <span class="stag">Conclusion</span>
+      </div>
+      <div class="scard reveal">
+        <div class="sn">08</div>
+        <div class="stitle">One Question to Carry</div>
+        <p class="sdesc">Closing slide, one question only: "What would you have to give up to leave your cave?"</p>
+        <span class="stag">Reflection</span>
+      </div>
+    </div>
+
+    <div class="rq reveal">
+      <p>This redesign does not replace what Class 4 built. It extends the cave into the modern media landscape where students have already lived: the feed, the algorithm and the content they are learning to make. Plato's question becomes personal: Who built the shadows, and what it means to turn away from them on purpose.</p>
+    </div>
+  </div>
+</div>
+
+<div class="orn">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+<footer>
+  <strong>Yuxuan Ding</strong>
+  Learning &amp; The Meaning of Life: Final Project &nbsp;·&nbsp; NYU Spring 2026
+  <br><br>
+  <span style="font-size:0.65rem;opacity:0.5;">Haidt · Plato · Soul · MCC</span>
+</footer>
+
+<!-- MODAL PAST -->
+<div class="mo" id="modal-past" onclick="closeModal(event,'past')">
+  <div class="ml">
+    <button class="mc" onclick="closeModalDirect('past')">✕</button>
+    <p class="mg">Dear me from the beginning of this semester,</p>
+    <div class="mbody">
+      <p>Do you remember the first day of this course? You found it on Albert while browsing through courses and it had a hint of philosophy, and that was enough to entice you to enter.</p>
+      <p>The first shock: no laptops. Only handwritten notes. You were the kind of student who brought a notebook computer to every class. You could scarcely remember what it was like to take handwritten notes. It is unfamiliar. It felt strange. But somewhere in the doing, you felt like you did not mind it, and you even liked it because it is a less distracting way of being in a classroom, quietly.</p>
+      <p>I am still reminiscing about the day we watched soul together. The weather of the day were bright and sunny. Dr. J turned off every lights inside the classroom. Apart from the screen, there was no other glow: no other source of light, no one click their laptop. I only can heard the soft sound of someone turned the page. As 22 caught that leaf, I looked out the window and felt something that I have not felt in many years, like the afternoons of primary school, where the teacher told us, "No lessons today, we will watch a film." Simple. Quietly wonderful. I wrote my reflection on Soul sitting on a bench in Washington square park. I noticed something there: the words I wrote manually possess a kind of weight, like they are landing in a deeper part of mine than the words I type. Writing by hand, my notes seemed to travel further into my mind.</p>
+      <p>Something was changing, quietly.</p>
+      <p>I used to fear the abstract concept. I think philosophy was unsettling: all that grand language about meaning and purpose made me uncomfortable. Admittedly, I was not scared of the philosophy itself. I feared the loss of control. I feared not knowing what I was pursuing. Not knowing that if there was anything worth chasing all.</p>
+      <p>However after this semester, I am not afraid, because I learned that confusion is not an indication of the things going wrong. It is a signal. And it says: "Go on. Go deeper. Go further. Not away from the confusion, but into it." The not-knowing is not the issue. It is the beginning.</p>
+      <p>However, I also want to express to you what has remained the same.</p>
+      <p>You still avoid the depth. You still are uncomfortable with the feeling of your brain working really hard on a subject: the added tiredness from sitting with a tough idea for prolonged periods of time. You are still drawn more to shallow satisfaction than to costs of thinking. The avoidance is still here. I am not going to lie about that.</p>
+      <p>But there is what has changed.</p>
+      <p>When I started this class, I was hoping to find some orientation, a definite reply about the meaning of my life, what I should follow. Such an answer did not come to me. I have stopped waiting for the answer before I move. I will do the next thing. And I am learning that purpose does not always arrive before doing, sometimes it arrives because of it.</p>
+      <p>Something outside of the classroom also happened this semester. The day before my 21st birthday, my grandfather passed away. I had already lost someone in this way before, and it feels like world collapse around me.</p>
+      <p>I do not know the answer to that. However, I believe that this course taught me to rethink that question. According to Haidt, adversity is a filter that helps distinguish what is not empty from what is real. The same effect is produced by grief. I found out what I actually care about. I found out my families who are still there. It proved to me that meaning is not an end of a search. It is something that you find sometimes by losing.</p>
+      <p>I used to think educational system is like a machine that was meant to produce a result: good grades, degrees and certificates. I now have the conviction that education is not only about this. It is about the processes of such changes that take place.</p>
+      <p>A good classroom is where no one is behind screen, where thinking is needed, not optional. Some of the ideas of modern education rests on the wrong question. Which facts do the students need to memorize? In reality, the most relevant question is: who the students need to become?</p>
+      <p>There's an old proverb: give a man a fish and he eats for a day; teach a man to fish and he eats for ten years. Education, at its most basic level, is simply handing out fish. It trains students to rely on the next instruction, the next outline, the next grade to confirm them. It creates people who know how to finish tasks.</p>
+      <p>What I really want to draw from education, what I think should be given to every student is the fishing rod. Having the option to sit with the question that has no easy answer. Open to what the world will give you. A system that does not just fills you up, but a system that shows you how to keep filling yourself with curiosity, with struggle.</p>
+      <p>I think I am close to that fish rod now, after this semester.</p>
+    </div>
+    <p class="msign">So here is what I want to tell you, standing at the beginning of all of this: Attend the course. Buy a lovely notebook and pens<br><br>The rest will follow.</p>
+  </div>
+</div>
+
+<!-- MODAL FUTURE -->
+<div class="mo" id="modal-future" onclick="closeModal(event,'future')">
+  <div class="ml">
+    <button class="mc" onclick="closeModalDirect('future')">✕</button>
+    <p class="mg">Dear future me,</p>
+    <div class="mbody">
+      <p>What I want to ask you is this, before anything else: are you still outside the cave?</p>
+      <p>I do know you. When things get hectic, when deadline becomes closer, when everything becomes overwhelming, the cave becomes a comfortable option again. The shadow on the wall now seem more easy to identify, follow, easy to mistake as the whole picture. The light from outside: it is painful, and you know that.</p>
+      <p>Plato described it like this: The prisoners chained in a cave, watching the shadows dance on the wall, believing fully in the reality of the shadows. A prisoner is released, dragged and exposed to the light, and he does not feel gratitude. He is hurt. The light hurts his eyes. He wants to go home. And then when he can see, the sun, the objects, the real world and goes back to talk about the new reality to his friends, they do not believe to a single word he says. They laugh.</p>
+      <p>This is what I now understand about meaningful learning: It is facing the pain of light. The pivotal is whether you have the willingness to have your eyes adjusted, slowly, painfully, to something more real than the play of shadow. It is not compulsory, but it does need shifts away from the wall. I know your weakness. You will not dive deeper. You settle for shallow comfort when the thinking gets hard. You skip when a question requires too much of you. These are the shackles, and hard to realize.</p>
+      <p>The kind of learner I want you to be is to choose, over and over, to turn around. Not to have figured it all out, but to keep adjusting yourself in the light. To sit with a difficult concept until something expands. To let a question keep you awake at night, not because you cannot sleep, but you want to know the answer. To bring a notebook and a pen you like, and mean it.</p>
+      <p>When life pushes you against the wall, you should remember this: the pain you experience when thinking deeply is not a sign of something wrong, but the presence of something different. It is because of the light. It is the experience that something has been revealed. The cave is always there, so does the way out.</p>
+      <p>You already know what the light feels like. Do not forget it.</p>
+    </div>
+    <p class="msign">Do not forget it.</p>
+  </div>
+</div>
+
+<script>
+window.addEventListener('scroll',()=>{document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>60);});
+const obs=new IntersectionObserver((entries)=>{entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*80);obs.unobserve(e.target);}});},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+function openModal(id){document.getElementById('modal-'+id).classList.add('active');document.body.style.overflow='hidden';}
+function closeModal(e,id){if(e.target===e.currentTarget)closeModalDirect(id);}
+function closeModalDirect(id){document.getElementById('modal-'+id).classList.remove('active');document.body.style.overflow='';}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.mo.active').forEach(m=>{m.classList.remove('active');document.body.style.overflow='';});});
+</script>
+</body>
+</html>
